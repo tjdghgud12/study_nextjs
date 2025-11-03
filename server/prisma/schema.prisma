@@ -1,0 +1,101 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+  shadowDatabaseUrl = env("SHADOW_DATABASE_URL")
+}
+
+model tbl_user {
+  /// 시퀀스
+  user_no       Int            @id @default(autoincrement())
+  /// 유저 아이디
+  user_id       String         @unique(map: "tbl_user_unique") @db.VarChar(100)
+  /// 유저 패스워드
+  user_password String         @db.VarChar(256)
+  /// 유저명
+  user_name     String?        @db.VarChar(50)
+  /// 유저 폰번호
+  user_phone    String?        @db.VarChar(256)
+  /// 유저 이메일
+  user_email    String?        @db.VarChar(256)
+  /// 유저 사진
+  user_photo    String?        @db.VarChar(256)
+  /// 유저 자격증
+  user_license  String?        @db.VarChar(256)
+  /// 등록자
+  create_id     String?        @db.VarChar(100)
+  /// 등록시간
+  create_date   DateTime?      @default(now()) @db.DateTime(0)
+  /// 수정자
+  update_id     String?        @db.VarChar(100)
+  /// 수정시간
+  update_date   DateTime?      @db.DateTime(0)
+  /// 삭제 시간
+  delete_date   DateTime?      @db.DateTime(0)
+  // 우편번호
+  address_postcode String? @db.VarChar(8)
+  // 주소
+  address String? @db.VarChar(500)
+  // 상세주소
+  address_detailed String? @db.VarChar(500)
+
+  userAuth      tbl_user_auth? @relation("UserAuth")
+
+  @@index([user_email], map: "tbl_user_user_email_IDX")
+  @@index([user_id], map: "tbl_user_user_id_IDX")
+  @@index([user_name], map: "tbl_user_user_name_IDX")
+  @@index([user_phone], map: "tbl_user_user_phone_IDX")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model tbl_user_auth {
+  /// 시퀀스 test
+  auth_no         Int       @id @default(autoincrement())
+  /// 유저 아이디
+  user_id         String    @unique(map: "tbl_user_auth_unique") @db.VarChar(100)
+  /// 유저 권한
+  auth_role       String    @db.VarChar(50)
+  /// 승인여부
+  user_confirm_yn String?   @default("N") @db.VarChar(10)
+  /// 생성자
+  create_id       String?   @db.VarChar(100)
+  /// 생성일
+  create_date     DateTime? @default(now()) @db.DateTime(0)
+  /// 수정자
+  update_id       String?   @db.VarChar(100)
+  /// 수정일
+  update_date     DateTime? @db.DateTime(0)
+  /// 삭제일
+  delete_date     DateTime? @db.DateTime(0)
+  user            tbl_user  @relation("UserAuth", fields: [user_id], references: [user_id])
+
+  @@index([auth_role], map: "tbl_user_auth_auth_role_IDX")
+  @@index([user_id], map: "tbl_user_auth_user_no_IDX")
+}
+
+
+model tbl_board {
+  /// 시퀀스
+  No           Int       @id @default(autoincrement()) @map("No")
+  /// 제목
+  title        String?   @db.VarChar(200)
+  /// 내용
+  content      String?   @db.VarChar(4000)
+  /// 생성자
+  create_id    String?   @db.VarChar(100)
+  /// 생성일
+  create_date  DateTime  @default(now())
+  /// 수정자
+  update_id    String?   @db.VarChar(100)
+  /// 수정일
+  update_date  DateTime?
+  /// 삭제일
+  delete_date  DateTime?
+
+  @@index([title], map: "tbl_board_title_IDX")
+  @@map("tbl_board")
+  /// 공지,소통 게시판
+}

@@ -1,0 +1,38 @@
+{
+  "compilerOptions": {
+    // 파일 구조
+    "rootDir": "./src",
+    "outDir": "./dist",
+
+    // Node.js 환경
+    "module": "nodenext",
+    "target": "esnext",
+    "moduleResolution": "nodenext",
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+    "strict": true,
+
+    // 소스맵 / 선언 파일
+    "sourceMap": true,
+    "declaration": true,
+    "declarationMap": true,
+
+    // Node 타입 지원
+    "types": ["node"],
+
+    // 기타 안전 옵션
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "noUncheckedSideEffectImports": true,
+    "moduleDetection": "force",
+
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist"]
+}
